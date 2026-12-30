@@ -18,7 +18,8 @@ server. Reach for it for typed `principal × action × resource` authz with
   resource id).
 - Decision mapping: matching `permit` (no `forbid`) → `Allow`; matching `forbid`
   → `Deny` (reason `cedar forbid: <ids>`); default-deny → `NotApplicable`
-  (default) or `Deny` per `evaluation.on_default_deny`.
+  (default) or `Deny` per `evaluation.on_default_deny`. The reason is shown to
+  the caller. Do not put a secret into the name of a policy.
 - Optional schema validation (`schema_path`), static entities store
   (`entities_path`), `input`-as-Context translation, and bundle hot-reload.
 - Cedar `@advice` / `@redact` annotations on matched policies surface as
